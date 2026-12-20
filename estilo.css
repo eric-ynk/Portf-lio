@@ -165,16 +165,20 @@ h1 em {
     transform: rotate(180deg)
 }
 
+#sobre,
+#tecnologias,
 #projetos,
-#projetos-chatgpt,
+#experimentos-ia,
 #contato {
     scroll-margin-top: 20px;
     border-top: 1px solid var(--linha);
     padding: 40px 0 65px
 }
 
+#sobre:target,
+#tecnologias:target,
 #projetos:target,
-#projetos-chatgpt:target,
+#experimentos-ia:target,
 #contato:target {
     border-top-color: var(--acento)
 }
@@ -420,9 +424,166 @@ footer {
         flex-wrap: wrap
     }
 
+    #sobre,
+    #tecnologias,
     #projetos,
-    #projetos-chatgpt {
+    #experimentos-ia {
         padding-top: 30px
+    }
+}
+
+/* ---------- Novos blocos ---------- */
+.pular {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 10;
+    padding: 12px 18px;
+    background: var(--tinta);
+    color: white;
+    border-radius: 4px
+}
+
+.pular:focus {
+    top: 12px
+}
+
+.disponivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 6px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 600
+}
+
+.disponivel span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3d7a4a
+}
+
+.botao.secundario {
+    background: transparent;
+    color: var(--tinta);
+    border: 1px solid var(--tinta);
+    padding: 12px 20px
+}
+
+.botao.secundario:hover,
+.botao.secundario:focus-visible {
+    background: var(--tinta);
+    color: white
+}
+
+.sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start
+}
+
+.sobre-texto p {
+    max-width: 58ch;
+    margin: 0 0 16px;
+    font-size: clamp(1rem, 1.3vw, 1.15rem)
+}
+
+.fatos {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--linha)
+}
+
+.fatos div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--linha)
+}
+
+.fatos dt {
+    font: 700 .74rem/1.6 monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #695740
+}
+
+.fatos dd {
+    margin: 2px 0 0;
+    font-weight: 600
+}
+
+.stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 56px)
+}
+
+.stack h3 {
+    margin: 0 0 12px;
+    font: 700 .74rem/1.6 monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #695740
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.chips li {
+    padding: 6px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: #fffdf8;
+    font-size: .9rem;
+    font-weight: 600
+}
+
+.chips.pequeno {
+    margin: 4px 0 4px
+}
+
+.chips.pequeno li {
+    padding: 3px 11px;
+    font-size: .8rem;
+    font-weight: 500;
+    color: #695740
+}
+
+.intro-secao {
+    max-width: 62ch;
+    margin: -12px 0 28px
+}
+
+#contato .intro-secao {
+    margin: 0 0 12px
+}
+
+#canal {
+    flex-wrap: wrap
+}
+
+@media(max-width:720px) {
+    .sobre,
+    .stack {
+        grid-template-columns: 1fr
+    }
+
+    .stack {
+        gap: 24px
+    }
+
+    .intro-secao {
+        margin-top: -8px
     }
 }
 
