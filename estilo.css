@@ -171,16 +171,6 @@ article+article figure {
     background: #e4d2bb
 }
 
-.grade .radar-vagas {
-    aspect-ratio: 1.58;
-    background:
-        radial-gradient(circle at 61% 39%, #f3bf80 0 3px, transparent 4px),
-        radial-gradient(circle at 36% 63%, #f3bf80 0 2px, transparent 3px),
-        conic-gradient(from -46deg, #b1c6a800, #b1c6a855 45deg, #b1c6a800 46deg),
-        repeating-radial-gradient(circle, transparent 0 8%, #b1c6a878 8.3% 8.6%, transparent 8.9% 13%),
-        #283a34
-}
-
 img {
     width: 100%;
     height: auto;
@@ -258,7 +248,7 @@ picture {
         object-position: top
     }
 
-    .counter-news figure img {
+    .captura-panoramica figure img {
         aspect-ratio: auto
     }
 }
