@@ -247,4 +247,8 @@ picture {
         object-fit: cover;
         object-position: top
     }
+
+    .counter-news figure img {
+        aspect-ratio: auto
+    }
 }
