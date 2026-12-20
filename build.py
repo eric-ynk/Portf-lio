@@ -6,4 +6,5 @@ out = root / "dist"
 out.mkdir(exist_ok=True)
 for filename in ("index.html", "estilo.css"):
     shutil.copy2(root / filename, out / filename)
-shutil.copytree(root / "assets", out / "assets", dirs_exist_ok=True)
+for directory in ("assets", "dobra"):
+    shutil.copytree(root / directory, out / directory, dirs_exist_ok=True)

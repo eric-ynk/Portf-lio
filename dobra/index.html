@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dobra · Conversor para PDF</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><i aria-hidden="true"></i>Dobra</div><span class="privacy">● &nbsp; Processamento local</span></header>
+<main>
+<h1>Conversor para PDF</h1>
+<p class="intro">Transforme imagens e arquivos de texto em documentos PDF.</p>
+<section class="drop" id="drop" aria-label="Adicionar arquivos">
+<div class="papers" aria-hidden="true"><b></b><i></i><strong><em></em>PDF</strong></div>
+<h2>Arraste seus arquivos aqui</h2>
+<button id="choose">＋ &nbsp; Selecionar arquivos</button>
+<input hidden id="files" type="file" multiple accept=".jpg,.jpeg,.jfif,.png,.webp,.txt">
+<small>JPG, JFIF, PNG, WEBP e TXT</small>
+</section>
+<section class="queue">
+<div class="bar"><h2>Seus arquivos <span id="count">0</span></h2><label>Página <select id="size"><option value="a4">A4</option><option value="letter">Carta</option></select></label></div>
+<div id="list"></div>
+<div id="merge-panel" hidden>
+<p>Use as setas para ordenar as imagens. Cada imagem ocupa uma página.</p>
+<button class="action" id="merge">Juntar imagens e baixar PDF</button>
+</div>
+</section>
+<p id="notice" role="status"></p>
+</main>
+<script src="jspdf.umd.min.js"></script><script src="app.js"></script>
+</html>
