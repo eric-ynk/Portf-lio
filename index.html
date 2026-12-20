@@ -9,6 +9,7 @@
     <title>Eric Nakamura | Desenvolvimento front-end</title>
     <link rel="stylesheet" href="estilo.css">
     <script src="movimento.js" defer></script>
+    <script src="capturas.js" defer></script>
 </head>
 
 <body id="inicio">
@@ -159,6 +160,19 @@
         </section>
     </main>
     <footer>Eric Nakamura<a href="#inicio">Voltar ao início ↑</a></footer>
+    <dialog class="visualizador" aria-labelledby="visualizador-titulo">
+        <div class="visualizador-conteudo">
+            <div class="visualizador-cabecalho">
+                <h2 id="visualizador-titulo"></h2>
+                <form method="dialog">
+                    <button type="submit" autofocus>Fechar</button>
+                </form>
+            </div>
+            <div class="visualizador-imagem"></div>
+            <p class="visualizador-erro" role="status" hidden>Não foi possível carregar a captura.</p>
+            <a class="visualizador-original" href="#projetos">Abrir imagem original</a>
+        </div>
+    </dialog>
 </body>
 
 </html>
