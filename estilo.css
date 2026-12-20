@@ -132,6 +132,16 @@ h1 em {
     text-decoration: none
 }
 
+.botao:hover,
+.botao:focus-visible {
+    background: var(--acento);
+    text-decoration: none
+}
+
+.botao:active {
+    background: #842f1b
+}
+
 .texto {
     font-weight: 600
 }
@@ -161,6 +171,12 @@ h1 em {
     scroll-margin-top: 20px;
     border-top: 1px solid var(--linha);
     padding: 40px 0 65px
+}
+
+#projetos:target,
+#projetos-chatgpt:target,
+#contato:target {
+    border-top-color: var(--acento)
 }
 
 h2 {
@@ -333,5 +349,64 @@ footer {
     #projetos,
     #projetos-chatgpt {
         padding-top: 30px
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth
+    }
+
+    .botao,
+    .captura-projeto > span:last-child {
+        transition: background-color 160ms ease-out, color 160ms ease-out
+    }
+
+    .arte i {
+        animation: imprimir-arte 620ms cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    .arte i:nth-child(3n + 2) {
+        animation-delay: 55ms
+    }
+
+    .arte i:nth-child(3n) {
+        animation-delay: 110ms
+    }
+
+    @keyframes imprimir-arte {
+        from { clip-path: inset(0 100% 0 0) }
+        to { clip-path: inset(0) }
+    }
+
+    .grade article.projeto-entrando:not(:focus-within) {
+        animation: revelar-projeto 460ms cubic-bezier(.16, 1, .3, 1)
+    }
+
+    @keyframes revelar-projeto {
+        from { opacity: .3; transform: translateY(12px) }
+        to { opacity: 1; transform: translateY(0) }
+    }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+    .hero h1 em {
+        background: linear-gradient(var(--acento), var(--acento)) left bottom / 0 2px no-repeat;
+        animation: traco-editorial 680ms cubic-bezier(.16, 1, .3, 1)
+    }
+
+    @keyframes traco-editorial {
+        60% { background-size: 100% 2px }
+        to { background-position: right bottom; background-size: 0 2px }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .moldura-captura img {
+        transition: transform 240ms cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .captura-projeto:hover img {
+        transform: scale(1.025)
     }
 }
