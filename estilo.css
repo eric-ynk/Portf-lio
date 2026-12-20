@@ -54,6 +54,18 @@ footer a,
     text-decoration: none
 }
 
+nav a,
+footer a,
+#contato a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+}
+
+nav a {
+    white-space: nowrap
+}
+
 a:hover {
     text-decoration: underline
 }
@@ -158,25 +170,86 @@ h2 {
 
 .grade {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(20px, 4vw, 64px)
 }
 
-figure {
-    margin: 0 0 22px;
+.grade article {
+    display: grid;
+    grid-template-areas: "captura" "info" "acao";
+    align-content: start
+}
+
+.projeto-info {
+    grid-area: info
+}
+
+.projeto-acao {
+    grid-area: acao;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px
+}
+
+.projeto-acao a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+}
+
+.captura-projeto {
+    grid-area: captura;
+    display: block;
+    margin-bottom: 12px;
+    text-decoration: none
+}
+
+.moldura-captura {
+    display: block;
+    aspect-ratio: 16 / 10;
     padding: clamp(12px, 2vw, 30px);
     background: #d2ddd6
 }
 
-article+article figure {
+article:nth-child(even) .moldura-captura {
     background: #e4d2bb
 }
 
-img {
+.moldura-captura img {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
+    object-fit: cover;
+    object-position: top;
     box-shadow: 0 5px 15px #20241c25
+}
+
+.captura-projeto > span:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    min-height: 44px;
+    gap: 0 8px;
+    color: #695740;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline
+}
+
+.captura-projeto:hover > span:last-child {
+    color: var(--acento)
+}
+
+.captura-projeto small,
+#ritmo-login {
+    font: inherit;
+    letter-spacing: normal;
+    text-decoration: none
+}
+
+#ritmo-login {
+    font-size: .875rem
 }
 
 small {
@@ -190,7 +263,11 @@ h3 {
 
 article p {
     max-width: 49ch;
-    margin: 12px 0 18px
+    margin: 0 0 12px
+}
+
+.projeto-info strong {
+    color: var(--acento)
 }
 
 #contato {
@@ -199,6 +276,10 @@ article p {
 
 #contato h2 {
     margin-bottom: 10px
+}
+
+#canal {
+    row-gap: 0
 }
 
 footer {
@@ -218,7 +299,27 @@ footer {
 
     .grade {
         grid-template-columns: 1fr;
-        gap: 48px
+        gap: 36px
+    }
+
+    .grade article {
+        grid-template-areas: "info" "captura" "acao"
+    }
+
+    .captura-projeto {
+        margin: 4px 0 0
+    }
+
+    .moldura-captura {
+        aspect-ratio: 16 / 9
+    }
+
+    nav {
+        gap: clamp(8px, 3vw, 20px)
+    }
+
+    nav a {
+        font-size: .9rem
     }
 
     h1 {
@@ -232,25 +333,5 @@ footer {
     #projetos,
     #projetos-chatgpt {
         padding-top: 30px
-    }
-}
-
-picture {
-    display: block
-}
-
-@media(max-width:600px) {
-    figure {
-        padding: 18px 12%
-    }
-
-    figure img {
-        aspect-ratio: 390/660;
-        object-fit: cover;
-        object-position: top
-    }
-
-    .captura-panoramica figure img {
-        aspect-ratio: auto
     }
 }
